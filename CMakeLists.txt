@@ -14,6 +14,7 @@ include_directories(
     "thirdparty/glm"
     "thirdparty"
     "thirdparty/glad/include"
+    "thirdparty/nlohmann/include"
     "include" 
     "include/ECS" 
     "include/utils"
