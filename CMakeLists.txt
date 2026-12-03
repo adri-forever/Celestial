@@ -11,7 +11,7 @@ include_directories(
     "thirdparty/SDL3_ttf-3.2.2/include" 
     "thirdparty/SDL3_image-3.2.4/include" 
     "thirdparty/SDL3-3.2.10/include" 
-    "thirdparty/glm-1.0.1"
+    "thirdparty/glm"
     "thirdparty"
     "thirdparty/glad/include"
     "include" 
@@ -55,11 +55,11 @@ endif()
 if (WIN32)
     # Find all .dll files in the thirdparty directory
     file(GLOB DLLS "${CMAKE_SOURCE_DIR}/thirdparty/bin/*.dll")
-    list(APPEND DLLS
-        "C:/msys64/mingw64/bin/libgcc_s_seh-1.dll"
-        "C:/msys64/mingw64/bin/libstdc++-6.dll"
-        "C:/msys64/mingw64/bin/libwinpthread-1.dll"
-    )
+    # list(APPEND DLLS # Weird, I thought I had to copy these 
+    #     "C:/msys64/mingw64/bin/libgcc_s_seh-1.dll"
+    #     "C:/msys64/mingw64/bin/libstdc++-6.dll"
+    #     "C:/msys64/mingw64/bin/libwinpthread-1.dll"
+    # )
     # Copy the .dll files to the target output directory after building
     add_custom_command(TARGET Celestial POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
