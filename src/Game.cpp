@@ -141,6 +141,8 @@ void Game::handleEvents() {
 	//Clear events vector
 	events.clear();
 
+	const bool* state = SDL_GetKeyboardState(nullptr);
+
 	// std::cout<<"Newframe"<<std::endl;
 	while (SDL_PollEvent(&event)) {
 		events.push_back(event); //Sends events to registered list for entities to process
@@ -160,18 +162,18 @@ void Game::handleEvents() {
 
 			case SDL_EVENT_KEY_DOWN:
 				switch (event.key.key) {
-				case SDLK_ESCAPE:
-					isRunning = false;
+				case SDLK_Q: // Quit with CTRL+Q
+					if (state[SDL_SCANCODE_LCTRL]) { isRunning = false; }
 					break;
-				case SDLK_TAB:
+				case SDLK_ESCAPE: // (Un)Lock mouse with Esc
 					toggleCursor();
 					break;
-				case SDLK_P:
+				case SDLK_P: // (En/Dis)able physics with P
 					physics = !physics;
 					message = (physics) ? "ON" : "OFF";
 					std::cout << "Physics " << message << std::endl;
 					break;
-				case SDLK_N:
+				case SDLK_N: // Spawn entity test
 					spawn(glm::dvec3(5., 0., 0.), glm::dvec3(0., 0., 0.), 1.e6, 1, "coob");
 				default:
 					break;

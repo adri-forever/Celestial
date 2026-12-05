@@ -60,6 +60,8 @@ void CamKeyboardController::update() {
 }
 
 void CamKeyboardController::listen_input(SDL_Event event) {
+	// const bool* state = SDL_GetKeyboardState(nullptr);
+
 	switch (event.type) {
 		case SDL_EVENT_KEY_DOWN:
 			switch (event.key.scancode) {
@@ -152,4 +154,6 @@ void CamKeyboardController::zoom(float value) {
 void CamKeyboardController::switchPerson() {
 	person = person=="third" ? "first" : "third";
 	angles = -angles; //seamless uwu
+
+	std::cout << "Switching to " << person << " person view" << std::endl;
 }
