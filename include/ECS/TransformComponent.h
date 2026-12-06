@@ -5,7 +5,6 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include "ECS.h"
-#include "utils/Vector2_double.h"
 
 class TransformComponent : public Component {
 protected:

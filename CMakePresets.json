@@ -9,6 +9,14 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
                 "CMAKE_BUILD_TYPE": "Debug"
             }
+        },
+        {
+            "name": "Debug",
+            "description": "",
+            "displayName": "",
+            "inherits": [
+                "debug"
+            ]
         }
     ]
 }
